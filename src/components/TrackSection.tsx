@@ -33,6 +33,8 @@ export function TrackSection({
     const track = trackRef.current;
     if (!track) return;
 
+    const EDGE_TOLERANCE = 2;
+
     const handleWheel = (event: WheelEvent) => {
       if (event.deltaY === 0) return;
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
@@ -40,12 +42,24 @@ export function TrackSection({
       const maxScroll = track.scrollWidth - track.clientWidth;
       if (maxScroll <= 0) return;
 
-      const atStart = track.scrollLeft <= 0 && event.deltaY < 0;
-      const atEnd = track.scrollLeft >= maxScroll && event.deltaY > 0;
-      if (atStart || atEnd) return;
+      const delta =
+        event.deltaMode === 1
+          ? event.deltaY * 16
+          : event.deltaMode === 2
+            ? event.deltaY * track.clientHeight
+            : event.deltaY;
+
+      const atStart = track.scrollLeft <= EDGE_TOLERANCE;
+      const atEnd = track.scrollLeft >= maxScroll - EDGE_TOLERANCE;
+
+      // Release the wheel once the track reaches either edge so the page can scroll.
+      if ((delta < 0 && atStart) || (delta > 0 && atEnd)) {
+        track.scrollLeft = delta < 0 ? 0 : maxScroll;
+        return;
+      }
 
       event.preventDefault();
-      track.scrollLeft = Math.max(0, Math.min(maxScroll, track.scrollLeft + event.deltaY));
+      track.scrollLeft = Math.max(0, Math.min(maxScroll, track.scrollLeft + delta));
     };
 
     track.addEventListener("wheel", handleWheel, { passive: false });
@@ -162,7 +176,7 @@ export function TrackSection({
       <div className="relative w-full z-10">
         <div
           ref={trackRef}
-          className="hide-scrollbar flex items-stretch gap-space-sm overflow-x-auto py-1 px-1 scroll-smooth"
+          className="hide-scrollbar flex items-stretch gap-space-sm overflow-x-auto py-1 px-1"
         >
           {projects.map((project) => (
             <TrackCard key={project.id} project={project} onOpen={onOpen} />
