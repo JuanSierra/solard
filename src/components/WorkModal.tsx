@@ -240,19 +240,18 @@ function TaskTile({ task, onCycle, onDragStart, onDragEnd }: TaskTileProps) {
       }}
       onClick={onCycle}
     >
-      <div className="flex items-center justify-between text-on-surface-variant font-label-specs text-xs mb-1.5">
+      <div className="flex items-start justify-between gap-2 my-1">
+        <p className="font-body-md text-body-md text-primary font-medium leading-snug">
+          {task.title}
+        </p>
+        <Icon name="drag_indicator" className="text-[14px] text-outline shrink-0" />
+      </div>
+      <div className="mt-2 pt-1 flex items-center justify-between text-on-surface-variant font-label-specs border-t border-surface-container">
         <div className="flex items-center gap-1.5">
           <span className={`w-1.5 h-1.5 rounded-full ${statusDot(task.status)}`} />
           <span className="text-[11px] font-mono font-bold">{task.tag || "CORE"}</span>
         </div>
-        <Icon name="drag_indicator" className="text-[14px] text-outline" />
-      </div>
-      <p className="font-body-md text-body-md text-primary font-medium leading-snug my-1">
-        {task.title}
-      </p>
-      <div className="mt-2 pt-1 flex items-center justify-between text-outline font-label-specs text-[10px] border-t border-surface-container">
-        <span className="font-mono">CYCLE STATUS</span>
-        <Icon name="arrow_forward" className="text-[13px]" />
+        <Icon name="arrow_forward" className="text-[13px] text-outline" />
       </div>
     </div>
   );
