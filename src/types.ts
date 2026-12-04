@@ -31,6 +31,10 @@ interface ProjectBase {
   tag: Discipline;
   priority: Priority;
   assignees: string[];
+  /** ISO timestamp of when the project was created. */
+  createdAt: string;
+  /** ISO timestamp of the last change to project contents or stage. */
+  updatedAt: string;
 }
 
 export interface WorkProject extends ProjectBase {

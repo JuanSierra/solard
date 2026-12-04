@@ -47,9 +47,6 @@ export function PipelineCard({ project, onOpen, onDragStart, onDragEnd }: Pipeli
           <span className="font-label-specs text-xs font-mono font-bold text-primary">
             {project.code}
           </span>
-          <span className="font-mono text-[9px] px-1 py-0.5 rounded font-bold bg-surface-container-low text-on-surface-variant border border-surface-variant/40">
-            WORK
-          </span>
         </div>
         <span className="material-symbols-outlined text-[15px] text-outline opacity-40 group-hover:opacity-100 transition-opacity">
           drag_indicator

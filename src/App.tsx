@@ -32,6 +32,15 @@ function nextStatus(status: TaskStatus): TaskStatus {
   return "todo";
 }
 
+function nowIso() {
+  return new Date().toISOString();
+}
+
+/** Helper for every mutation: stamp `updatedAt` so tracks can sort by recency. */
+function touch<T extends Project>(project: T): T {
+  return { ...project, updatedAt: nowIso() };
+}
+
 function promoteToWork(project: LabProject): WorkProject {
   const tasks: WorkTask[] = project.drafts.map((draft) => ({
     id: draft.id,
@@ -48,6 +57,8 @@ function promoteToWork(project: LabProject): WorkProject {
     priority: project.priority,
     assignees: project.assignees,
     domain: "work",
+    createdAt: project.createdAt,
+    updatedAt: nowIso(),
     pipelineStage: "backlog",
     progress: computeProgress(tasks, 0),
     tasks,
@@ -63,7 +74,11 @@ export default function App() {
   const labProjects = useMemo(() => projects.filter(isLabProject), [projects]);
 
   const visibleProjects = useMemo(
-    () => projects.filter((project) => filter === "all" || project.tag === filter),
+    () =>
+      projects
+        .filter((project) => filter === "all" || project.tag === filter)
+        .slice()
+        .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt)),
     [projects, filter],
   );
 
@@ -86,7 +101,7 @@ export default function App() {
     (projectId: string, stage: Stage) => {
       updateProject(projectId, (project) => {
         if (!isWorkProject(project) || project.pipelineStage === stage) return project;
-        return { ...project, pipelineStage: stage };
+        return touch({ ...project, pipelineStage: stage });
       });
     },
     [updateProject],
@@ -99,7 +114,7 @@ export default function App() {
         const tasks = project.tasks.map((task) =>
           task.id === taskId ? { ...task, status } : task,
         );
-        return { ...project, tasks, progress: computeProgress(tasks, project.progress) };
+        return touch({ ...project, tasks, progress: computeProgress(tasks, project.progress) });
       });
     },
     [updateProject],
@@ -114,7 +129,7 @@ export default function App() {
         const tasks = project.tasks.map((task) =>
           task.id === taskId ? { ...task, status: nextStatus(task.status) } : task,
         );
-        return { ...project, tasks, progress: computeProgress(tasks, project.progress) };
+        return touch({ ...project, tasks, progress: computeProgress(tasks, project.progress) });
       });
     },
     [updateProject],
@@ -133,7 +148,7 @@ export default function App() {
             tag: project.code.split("-")[0] || "PROD",
           },
         ];
-        return { ...project, tasks, progress: computeProgress(tasks, project.progress) };
+        return touch({ ...project, tasks, progress: computeProgress(tasks, project.progress) });
       });
     },
     [updateProject],
@@ -143,13 +158,13 @@ export default function App() {
     (projectId: string, title: string) => {
       updateProject(projectId, (project) => {
         if (!isLabProject(project)) return project;
-        return {
+        return touch({
           ...project,
           drafts: [
             ...project.drafts,
             { id: `d-${Date.now()}`, title, tag: "DRAFT" },
           ],
-        };
+        });
       });
     },
     [updateProject],
@@ -159,10 +174,10 @@ export default function App() {
     (projectId: string, draftId: string) => {
       updateProject(projectId, (project) => {
         if (!isLabProject(project)) return project;
-        return {
+        return touch({
           ...project,
           drafts: project.drafts.filter((draft) => draft.id !== draftId),
-        };
+        });
       });
     },
     [updateProject],
@@ -199,6 +214,8 @@ export default function App() {
         priority: "high",
         assignees: ["#2563eb", "#64748b"],
         domain: "work",
+        createdAt: nowIso(),
+        updatedAt: nowIso(),
         pipelineStage: input.stage,
         progress: computeProgress(tasks, 0),
         tasks,
@@ -213,6 +230,8 @@ export default function App() {
         priority: "high",
         assignees: ["#059669", "#0f172a"],
         domain: "lab",
+        createdAt: nowIso(),
+        updatedAt: nowIso(),
         hypothesis: "Hypothetical runtime validation",
         drafts: [
           {

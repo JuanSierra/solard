@@ -11,6 +11,8 @@ const workProjects: WorkProject[] = [
     priority: "high",
     progress: 65,
     assignees: ["#0f172a", "#2563eb", "#059669"],
+    createdAt: "2026-11-01T05:07:00.000Z",
+    updatedAt: "2026-11-05T03:14:00.000Z",
     tasks: [
       { id: "t-101", title: "Compile LLVM bitcode targets", status: "doing", tag: "LLVM" },
       { id: "t-102", title: "Synthesize SIMD pipeline buffers", status: "todo", tag: "ASM" },
@@ -28,6 +30,8 @@ const workProjects: WorkProject[] = [
     priority: "medium",
     progress: 40,
     assignees: ["#64748b", "#3b82f6"],
+    createdAt: "2026-11-03T15:21:00.000Z",
+    updatedAt: "2026-11-07T03:28:00.000Z",
     tasks: [
       { id: "t-201", title: "Calibrate pressure ramp curve", status: "todo", tag: "UX" },
       { id: "t-202", title: "Dual-touch micro-vibrations", status: "doing", tag: "DSP" },
@@ -44,6 +48,8 @@ const workProjects: WorkProject[] = [
     priority: "high",
     progress: 80,
     assignees: ["#059669", "#0f172a"],
+    createdAt: "2026-11-05T01:35:00.000Z",
+    updatedAt: "2026-11-08T03:42:00.000Z",
     tasks: [
       { id: "t-301", title: "Bézier spatial subdivision", status: "done", tag: "MATH" },
       { id: "t-302", title: "Raster bounding tessellation", status: "doing", tag: "GPU" },
@@ -60,6 +66,8 @@ const workProjects: WorkProject[] = [
     priority: "medium",
     progress: 55,
     assignees: ["#0f172a", "#2563eb"],
+    createdAt: "2026-11-07T11:49:00.000Z",
+    updatedAt: "2026-11-13T03:56:00.000Z",
     tasks: [
       { id: "t-601", title: "Polyphonic voice allocator", status: "todo", tag: "AUDIO" },
       { id: "t-602", title: "Anti-aliased wavetable sweep", status: "doing", tag: "DSP" },
@@ -76,6 +84,8 @@ const workProjects: WorkProject[] = [
     priority: "high",
     progress: 90,
     assignees: ["#059669", "#0f172a"],
+    createdAt: "2026-11-09T21:03:00.000Z",
+    updatedAt: "2026-11-14T03:10:00.000Z",
     tasks: [
       { id: "t-701", title: "Peer cryptographic handshake", status: "done", tag: "SEC" },
       { id: "t-702", title: "Deterministic state broadcast", status: "done", tag: "SYNC" },
@@ -92,6 +102,8 @@ const workProjects: WorkProject[] = [
     priority: "low",
     progress: 100,
     assignees: ["#64748b"],
+    createdAt: "2026-11-10T07:17:00.000Z",
+    updatedAt: "2026-11-15T03:24:00.000Z",
     tasks: [
       { id: "t-801", title: "Display link telemetry heartbeat", status: "done", tag: "METRIC" },
       { id: "t-802", title: "Frame budget stabilizer", status: "done", tag: "PERF" },
@@ -107,6 +119,8 @@ const workProjects: WorkProject[] = [
     priority: "high",
     progress: 75,
     assignees: ["#2563eb", "#059669"],
+    createdAt: "2026-11-12T17:31:00.000Z",
+    updatedAt: "2026-11-20T03:38:00.000Z",
     tasks: [
       { id: "t-901", title: "WAL compaction verify", status: "done", tag: "STORAGE" },
       { id: "t-902", title: "B-Tree node balancing audit", status: "doing", tag: "AUDIT" },
@@ -124,6 +138,8 @@ const labProjects: LabProject[] = [
     hypothesis: "Heuristic sparse activation on INT4 layers",
     priority: "high",
     assignees: ["#059669", "#2563eb", "#0f172a"],
+    createdAt: "2026-11-14T03:45:00.000Z",
+    updatedAt: "2026-11-21T03:52:00.000Z",
     drafts: [
       {
         id: "d-501",
@@ -160,6 +176,8 @@ const labProjects: LabProject[] = [
     hypothesis: "2D Navier-Stokes computed in WebGPU compute shader",
     priority: "medium",
     assignees: ["#2563eb"],
+    createdAt: "2026-11-16T13:59:00.000Z",
+    updatedAt: "2026-11-23T03:06:00.000Z",
     drafts: [
       {
         id: "d-401",
@@ -184,6 +202,8 @@ const labProjects: LabProject[] = [
     hypothesis: "Zero-copy typed array interchange for WASM microthreads",
     priority: "low",
     assignees: ["#0f172a"],
+    createdAt: "2026-11-18T23:13:00.000Z",
+    updatedAt: "2026-11-27T03:20:00.000Z",
     drafts: [
       {
         id: "d-1001",
@@ -208,6 +228,8 @@ const labProjects: LabProject[] = [
     hypothesis: "Ray-traced irradiance cache with spatio-temporal reservoir",
     priority: "high",
     assignees: ["#059669", "#2563eb"],
+    createdAt: "2026-11-19T09:27:00.000Z",
+    updatedAt: "2026-11-28T03:34:00.000Z",
     drafts: [
       {
         id: "d-1101",
@@ -232,6 +254,8 @@ const labProjects: LabProject[] = [
     hypothesis: "Dynamic muscle-spring velocity model for kinetic drag",
     priority: "medium",
     assignees: ["#0f172a", "#059669"],
+    createdAt: "2026-11-21T19:41:00.000Z",
+    updatedAt: "2026-11-29T03:48:00.000Z",
     drafts: [
       {
         id: "d-1201",

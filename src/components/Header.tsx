@@ -19,37 +19,13 @@ export function Header({ filter, total, onFilterChange, onNewProject }: HeaderPr
   return (
     <header className="sticky top-0 z-40 w-full h-14 bg-surface-container-lowest/95 backdrop-blur-md border-b border-surface-container-highest px-gutter-mobile sm:px-gutter shadow-xs">
       <div className="h-14 w-full flex items-center justify-between">
-        <div className="flex items-center gap-space-md">
-          <div className="flex items-center gap-space-xs">
-            <div className="w-4 h-4 bg-primary rounded flex items-center justify-center shadow-xs">
-              <span className="w-1.5 h-1.5 bg-surface-container-lowest rounded-xs" />
-            </div>
-            <span className="font-headline-sm text-lg text-primary tracking-tight font-bold">
-              SOLARD
-            </span>
-            <span className="font-label-specs text-[10px] text-on-surface-variant bg-surface-container px-space-xs py-0.5 rounded border border-surface-variant/60 ml-1">
-              v2.4
-            </span>
+        <div className="flex items-center gap-space-xs">
+          <div className="w-4 h-4 bg-primary rounded flex items-center justify-center shadow-xs">
+            <span className="w-1.5 h-1.5 bg-surface-container-lowest rounded-xs" />
           </div>
-          <div className="h-4 w-px bg-surface-container-highest hidden sm:block" />
-          <div className="hidden sm:flex items-center gap-space-xs">
-            <span className="font-headline-sm text-sm text-primary font-semibold tracking-tight">
-              Studio Matrix
-            </span>
-            <span className="font-label-specs text-[10px] bg-surface-container-low text-outline px-space-xs py-0.5 rounded border border-surface-variant/60">
-              DUAL-VIEW
-            </span>
-          </div>
-          <div className="hidden xl:flex items-center gap-space-xs ml-2">
-            <span className="inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded bg-surface-container-low font-label-specs text-[10px] text-on-surface-variant border border-surface-variant/40">
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-              PROD: ACTIVE
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-space-xs py-0.5 rounded bg-surface-container-low font-label-specs text-[10px] text-on-surface-variant border border-surface-variant/40">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-              CLUSTER 99.98%
-            </span>
-          </div>
+          <span className="font-headline-sm text-lg text-primary tracking-tight font-bold">
+            SOLARD
+          </span>
         </div>
 
         <div className="flex items-center gap-space-sm sm:gap-space-md">
