@@ -1,14 +1,14 @@
 interface ProgressRingProps {
   progress: number;
-  tone: "blue" | "emerald";
+  tone: "work" | "lab";
 }
 
 export function ProgressRing({ progress, tone }: ProgressRingProps) {
   const radius = 11;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (progress / 100) * circumference;
-  const stroke = tone === "blue" ? "text-blue-600" : "text-emerald-600";
-  const label = tone === "blue" ? "text-on-surface-variant" : "text-emerald-800";
+  const stroke = tone === "work" ? "text-accent-work" : "text-accent-lab";
+  const label = tone === "work" ? "text-on-surface-variant" : "text-accent-lab-strong";
 
   return (
     <div className="relative w-7 h-7 flex items-center justify-center">

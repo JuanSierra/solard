@@ -70,10 +70,10 @@ export function TrackSection({
     <div
       className={`flex flex-col min-w-0 rounded-xl p-space-sm shadow-xs overflow-hidden transition-colors ${
         isLab
-          ? "bg-surface-container-low/75 border border-emerald-900/10 relative"
+          ? "bg-surface-container-low/75 border border-accent-lab/10 relative"
           : `bg-surface-container-low/75 border ${
               isDropTarget
-                ? "border-emerald-400 bg-emerald-50/40"
+                ? "border-accent-lab bg-accent-lab-soft/40"
                 : "border-surface-container-highest"
             }`
       }`}
@@ -107,32 +107,36 @@ export function TrackSection({
       }
     >
       {isLab && (
-        <div className="absolute -top-12 -right-12 w-28 h-28 bg-emerald-100 rounded-full blur-2xl pointer-events-none opacity-60" />
+        <div className="absolute -top-12 -right-12 w-28 h-28 bg-accent-lab-soft rounded-full blur-2xl pointer-events-none opacity-60" />
       )}
 
       <div className="flex items-center justify-between pb-2 mb-2 border-b border-surface-container px-1 relative z-10">
         <div className="flex items-center gap-space-xs">
-          <div className={`w-2.5 h-2.5 rounded-sm shadow-xs ${isLab ? "bg-emerald-600" : "bg-blue-600"}`} />
+          <div
+            className={`w-2.5 h-2.5 rounded-sm shadow-xs ${
+              isLab ? "bg-accent-lab" : "bg-accent-work"
+            }`}
+          />
           <h2 className="font-headline-sm text-xs uppercase tracking-wider text-primary font-bold">
             {isLab ? "LAB" : "WORK"}
           </h2>
           <span
             className={`font-label-specs text-[10px] px-space-xs py-0.5 rounded font-mono ${
               isLab
-                ? "bg-emerald-50 border border-emerald-200 text-emerald-800 font-medium"
-                : "bg-surface-container-lowest text-blue-700 border border-surface-variant/40"
+                ? "bg-accent-lab-soft border border-accent-lab-soft-strong text-accent-lab-strong font-medium"
+                : "bg-surface-container-lowest text-accent-work-strong border border-surface-variant/40"
             }`}
           >
             [{String(totalCount).padStart(2, "0")} PROJECTS]
           </span>
           {isLab ? (
-            <span className="text-[9px] uppercase tracking-widest text-emerald-700 font-mono bg-emerald-50 border border-emerald-100 px-1.5 py-0.5 rounded hidden sm:inline ml-1 font-semibold">
+            <span className="text-[9px] uppercase tracking-widest text-accent-lab-strong font-mono bg-accent-lab-soft border border-accent-lab-soft-strong px-1.5 py-0.5 rounded hidden sm:inline ml-1 font-semibold">
               EXPERIMENTAL
             </span>
           ) : (
             <span
               className={`text-[10px] font-mono hidden sm:inline ml-1 ${
-                isDropTarget ? "text-emerald-700 font-semibold" : "text-outline"
+                isDropTarget ? "text-accent-lab-strong font-semibold" : "text-outline"
               }`}
             >
               {isDropTarget ? "DROP TO PROMOTE → BACKLOG" : "PRODUCTION PIPELINE"}
@@ -161,7 +165,7 @@ export function TrackSection({
           <button
             className={`flex items-center gap-1 px-2 py-0.5 rounded font-label-ui text-[11px] font-semibold transition-colors border shadow-xs ${
               isLab
-                ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200"
+                ? "bg-accent-lab-soft hover:bg-accent-lab-soft-strong/40 text-accent-lab-strong border-accent-lab-soft-strong"
                 : "bg-surface-container-lowest hover:bg-surface-container text-primary border-surface-variant/50"
             }`}
             onClick={onAdd}

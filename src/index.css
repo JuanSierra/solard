@@ -2,6 +2,199 @@
 @tailwind components;
 @tailwind utilities;
 
+/**
+ * Theme layer.
+ *
+ * Every design token is a CSS variable so `html[data-theme="…"]` can swap the
+ * whole skin at runtime (see `src/theme.tsx`). Tailwind consumes these through
+ * `rgb(var(--x) / <alpha-value>)`, so utilities like `bg-surface/95` keep working.
+ *
+ * Solard is the default and preserves the original look pixel-for-pixel.
+ * Clarity Workspace mirrors DESIGN (2).md.
+ */
+
+:root,
+html[data-theme="solard"] {
+  color-scheme: light;
+
+  /* --- M3 palette (Solard) --- */
+  --outline-variant: 196 199 202;
+  --surface-tint: 90 95 99;
+  --on-primary: 255 255 255;
+  --error-container: 255 218 214;
+  --on-primary-container: 128 132 136;
+  --surface-dim: 223 217 209;
+  --primary-fixed-dim: 194 199 203;
+  --secondary-fixed: 151 244 217;
+  --surface-bright: 255 248 241;
+  --on-background: 30 27 23;
+  --inverse-primary: 194 199 203;
+  --on-surface-variant: 68 71 74;
+  --on-tertiary: 255 255 255;
+  --surface: 255 248 241;
+  --tertiary-fixed-dim: 5 150 105;
+  --on-primary-fixed-variant: 66 71 75;
+  --surface-container-highest: 232 225 218;
+  --on-primary-fixed: 23 28 31;
+  --on-tertiary-container: 0 114 93;
+  --on-secondary: 255 255 255;
+  --on-tertiary-fixed: 0 21 81;
+  --outline: 116 119 122;
+  --background: 255 248 241;
+  --primary: 15 23 42;
+  --surface-container-low: 249 243 235;
+  --secondary: 37 99 235;
+  --primary-container: 23 28 31;
+  --surface-container: 244 237 229;
+  --inverse-surface: 51 48 43;
+  --tertiary: 5 150 105;
+  --on-error-container: 147 0 10;
+  --tertiary-fixed: 220 225 255;
+  --on-secondary-container: 0 114 93;
+  --secondary-fixed-dim: 123 215 189;
+  --surface-variant: 232 225 218;
+  --on-tertiary-fixed-variant: 0 57 181;
+  --surface-container-high: 238 231 223;
+  --primary-fixed: 223 227 231;
+  --on-secondary-fixed: 0 32 25;
+  --on-error: 255 255 255;
+  --on-secondary-fixed-variant: 0 81 65;
+  --secondary-container: 219 234 254;
+  --surface-container-lowest: 255 255 255;
+  --inverse-on-surface: 246 240 232;
+  --tertiary-container: 209 250 229;
+  --error: 186 26 26;
+  --on-surface: 30 27 23;
+
+  /* --- Semantic accents (Solard) --- */
+  --primary-hover: 30 41 59; /* slate-800 */
+  --accent-work: 37 99 235; /* blue-600 */
+  --accent-work-strong: 29 78 216; /* blue-700 */
+  --accent-work-soft: 239 246 255; /* blue-50 */
+  --accent-work-soft-strong: 191 219 254; /* blue-200 */
+  --accent-lab: 5 150 105; /* emerald-600 */
+  --accent-lab-strong: 6 95 70; /* emerald-800 */
+  --accent-lab-soft: 236 253 245; /* emerald-50 */
+  --accent-lab-soft-strong: 167 243 208; /* emerald-200 */
+  --dot-idle: 148 163 184; /* slate-400 */
+  --overlay: 15 23 42; /* slate-900 */
+  --scrim: 15 23 42;
+
+  /* --- Shape, spacing, type --- */
+  --radius-xs: 0.0625rem;
+  --radius-sm: 0.125rem;
+  --radius: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-margin: 2.5rem;
+  --spacing-margin-mobile: 1.25rem;
+
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-specs: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* --- Clarity Workspace — from DESIGN (2).md --- */
+html[data-theme="clarity"] {
+  color-scheme: light;
+
+  --surface: 248 249 255;
+  --surface-dim: 203 219 245;
+  --surface-bright: 248 249 255;
+  --surface-container-lowest: 255 255 255;
+  --surface-container-low: 239 244 255;
+  --surface-container: 229 238 255;
+  --surface-container-high: 220 233 255;
+  --surface-container-highest: 211 228 254;
+  --on-surface: 11 28 48;
+  --on-surface-variant: 67 70 84;
+  --inverse-surface: 33 49 69;
+  --inverse-on-surface: 234 241 255;
+  --outline: 115 118 134;
+  --outline-variant: 195 197 215;
+  --surface-tint: 19 83 216;
+  --primary: 0 63 177;
+  --on-primary: 255 255 255;
+  --primary-container: 26 86 219;
+  --on-primary-container: 212 220 255;
+  --inverse-primary: 181 196 255;
+  --secondary: 0 108 75;
+  --on-secondary: 255 255 255;
+  --secondary-container: 100 249 188;
+  --on-secondary-container: 0 113 78;
+  --tertiary: 77 64 127;
+  --on-tertiary: 255 255 255;
+  --tertiary-container: 101 88 153;
+  --on-tertiary-container: 226 216 255;
+  --error: 186 26 26;
+  --on-error: 255 255 255;
+  --error-container: 255 218 214;
+  --on-error-container: 147 0 10;
+  --primary-fixed: 219 225 255;
+  --primary-fixed-dim: 181 196 255;
+  --on-primary-fixed: 0 23 77;
+  --on-primary-fixed-variant: 0 61 171;
+  --secondary-fixed: 104 252 191;
+  --secondary-fixed-dim: 69 223 164;
+  --on-secondary-fixed: 0 33 20;
+  --on-secondary-fixed-variant: 0 81 55;
+  --tertiary-fixed: 231 222 255;
+  --tertiary-fixed-dim: 204 190 255;
+  --on-tertiary-fixed: 30 14 78;
+  --on-tertiary-fixed-variant: 74 61 124;
+  --background: 248 249 255;
+  --on-background: 11 28 48;
+  --surface-variant: 211 228 254;
+
+  /* Semantic accents — design-doc royal blue + emerald, pastel fills. */
+  --primary-hover: 26 86 219; /* primary-container: the doc's #1A56DB */
+  --accent-work: 26 86 219; /* #1A56DB */
+  --accent-work-strong: 30 64 175; /* #1E40AF */
+  --accent-work-soft: 219 234 254; /* #DBEAFE */
+  --accent-work-soft-strong: 147 197 253;
+  --accent-lab: 52 211 153; /* #34D399 */
+  --accent-lab-strong: 4 120 87;
+  --accent-lab-soft: 209 250 229;
+  --accent-lab-soft-strong: 110 231 183;
+  --dot-idle: 148 163 184;
+  --overlay: 15 23 42;
+  --scrim: 15 23 42;
+
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  --spacing-space-xs: 0.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-space-md: 1rem;
+  --spacing-space-lg: 1.5rem;
+  --spacing-space-xl: 2rem;
+  --spacing-gutter: 1rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-margin: 1.5rem;
+  --spacing-margin-mobile: 1rem;
+
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+  --font-specs: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Inter", ui-monospace, monospace;
+}
+
 @layer base {
   html,
   body {
@@ -11,6 +204,11 @@
 
   body {
     overscroll-behavior: none;
+    background-color: rgb(var(--surface));
+    color: rgb(var(--on-surface));
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
   }
 
   ::-webkit-scrollbar {

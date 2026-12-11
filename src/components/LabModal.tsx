@@ -29,22 +29,22 @@ export function LabModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-slate-900/30 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-overlay/30 backdrop-blur-sm animate-fade-in"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-xl border border-emerald-900/15 overflow-hidden flex flex-col max-h-[92vh] animate-modal-in relative">
-        <div className="h-1 w-full bg-gradient-to-r from-emerald-500 via-teal-500 to-blue-500" />
+      <div className="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-xl border border-accent-lab/15 overflow-hidden flex flex-col max-h-[92vh] animate-modal-in relative">
+        <div className="h-1 w-full bg-gradient-to-r from-accent-lab via-accent-lab-strong to-accent-work" />
 
         <div className="p-space-lg bg-surface-container-low flex items-center justify-between border-b border-surface-container-highest">
           <div className="flex items-center gap-space-md">
-            <div className="w-11 h-11 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center font-label-specs text-xs text-emerald-800 font-bold shadow-xs">
+            <div className="w-11 h-11 rounded-lg bg-accent-lab-soft border border-accent-lab-soft-strong flex items-center justify-center font-label-specs text-xs text-accent-lab-strong font-bold shadow-xs">
               <Icon name="science" className="text-[22px]" />
             </div>
             <div>
               <div className="flex items-center gap-space-xs">
-                <span className="font-label-specs text-xs text-emerald-700 font-semibold">
+                <span className="font-label-specs text-xs text-accent-lab-strong font-semibold">
                   {project.code}
                 </span>
                 <span className="w-1 h-1 rounded-full bg-outline" />
@@ -52,7 +52,7 @@ export function LabModal({
                   {project.tag} sandbox
                 </span>
                 <span className="w-1 h-1 rounded-full bg-outline" />
-                <span className="font-label-specs text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-mono uppercase border border-emerald-200 font-semibold">
+                <span className="font-label-specs text-[10px] px-1.5 py-0.5 rounded bg-accent-lab-soft text-accent-lab-strong font-mono uppercase border border-accent-lab-soft-strong font-semibold">
                   LAB DRAFT
                 </span>
               </div>
@@ -78,20 +78,20 @@ export function LabModal({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-outline">DRAFTS:</span>
-              <span className="text-emerald-700 font-mono font-bold">
+              <span className="text-accent-lab-strong font-mono font-bold">
                 {project.drafts.length} entries
               </span>
             </div>
           </div>
           <div className="text-outline font-mono text-[11px] flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-lab" />
             <span>SANDBOX PROTOCOL</span>
           </div>
         </div>
 
         <div className="p-space-lg overflow-y-auto flex-1 flex flex-col gap-space-md bg-surface-container-low/40">
-          <div className="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest border border-surface-container-highest focus-within:border-emerald-500 shadow-xs transition-colors">
-            <Icon name="add_circle" className="text-[18px] text-emerald-600 ml-1" />
+          <div className="flex items-center gap-2 p-2 rounded-lg bg-surface-container-lowest border border-surface-container-highest focus-within:border-accent-lab shadow-xs transition-colors">
+            <Icon name="add_circle" className="text-[18px] text-accent-lab ml-1" />
             <input
               className="flex-1 bg-transparent text-primary text-body-md placeholder:text-outline focus:outline-none font-body-md"
               placeholder="Add a draft task for this experiment..."
@@ -103,7 +103,7 @@ export function LabModal({
               }}
             />
             <button
-              className="px-space-sm py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-label-specs text-xs font-semibold border border-emerald-200 transition-colors shadow-xs"
+              className="px-space-sm py-1 rounded bg-accent-lab-soft hover:bg-accent-lab-soft-strong text-accent-lab-strong font-label-specs text-xs font-semibold border border-accent-lab-soft-strong transition-colors shadow-xs"
               onClick={submit}
               type="button"
             >
@@ -115,9 +115,9 @@ export function LabModal({
             {project.drafts.map((draft, index) => (
               <div
                 key={draft.id}
-                className="p-3 rounded-lg flex items-start gap-3 bg-surface-container-lowest hover:bg-slate-50 border border-surface-container-highest shadow-xs transition-colors"
+                className="p-3 rounded-lg flex items-start gap-3 bg-surface-container-lowest hover:bg-surface-container-low border border-surface-container-highest shadow-xs transition-colors"
               >
-                <div className="mt-0.5 w-5 h-5 rounded flex items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-700 font-mono text-[10px] font-bold">
+                <div className="mt-0.5 w-5 h-5 rounded flex items-center justify-center border border-accent-lab-soft-strong bg-accent-lab-soft text-accent-lab-strong font-mono text-[10px] font-bold">
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
@@ -130,7 +130,7 @@ export function LabModal({
                       DRAFT 0{index + 1}
                     </span>
                     <span className="w-1 h-1 rounded-full bg-outline/40" />
-                    <span className="font-mono text-[10px] text-emerald-700 font-semibold">
+                    <span className="font-mono text-[10px] text-accent-lab-strong font-semibold">
                       NOT PROMOTED
                     </span>
                   </div>
@@ -140,8 +140,8 @@ export function LabModal({
                   </p>
 
                   {draft.note && (
-                    <div className="flex items-center gap-1.5 text-xs font-mono text-outline mt-1 pl-2 border-l border-emerald-600/30">
-                      <Icon name="sticky_note_2" className="text-[13px] text-emerald-700" />
+                    <div className="flex items-center gap-1.5 text-xs font-mono text-outline mt-1 pl-2 border-l border-accent-lab/30">
+                      <Icon name="sticky_note_2" className="text-[13px] text-accent-lab-strong" />
                       <span>{draft.note}</span>
                     </div>
                   )}
@@ -169,13 +169,13 @@ export function LabModal({
         </div>
 
         <div className="px-space-lg py-space-sm bg-surface-container-low flex flex-wrap items-center justify-between gap-space-sm font-label-specs text-xs text-outline border-t border-surface-container-highest">
-          <div className="flex items-center gap-space-xs font-mono text-emerald-800 font-medium">
+          <div className="flex items-center gap-space-xs font-mono text-accent-lab-strong font-medium">
             <Icon name="edit_note" className="text-[15px]" />
             <span>DRAFT LIST — PROMOTE TO WORK WHEN READY</span>
           </div>
           <div className="flex items-center gap-space-sm">
             <button
-              className="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-primary text-surface-container-lowest font-label-ui text-xs font-semibold hover:bg-slate-800 transition-colors shadow-xs disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-primary"
+              className="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-primary text-on-primary font-label-ui text-xs font-semibold hover:bg-primary-hover transition-colors shadow-xs disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-primary"
               onClick={onPromote}
               disabled={!hasDrafts}
               type="button"
@@ -184,7 +184,7 @@ export function LabModal({
               Promote to Work
             </button>
             <button
-              className="px-space-md py-1.5 rounded bg-emerald-700 text-surface-container-lowest font-label-ui text-xs font-semibold hover:bg-emerald-800 transition-colors shadow-xs"
+              className="px-space-md py-1.5 rounded bg-accent-lab-strong text-on-primary font-label-ui text-xs font-semibold hover:bg-accent-lab transition-colors shadow-xs"
               onClick={onClose}
               type="button"
             >
