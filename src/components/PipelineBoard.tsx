@@ -19,19 +19,19 @@ const stageColumns: {
     key: "backlog",
     label: "BACKLOG",
     count: "text-outline",
-    dot: "bg-slate-400",
+    dot: "bg-dot-idle",
   },
   {
     key: "active",
     label: "ACTIVE SPRINTS",
-    count: "text-blue-700",
-    dot: "bg-blue-600 animate-pulse",
+    count: "text-accent-work-strong",
+    dot: "bg-accent-work animate-pulse",
   },
   {
     key: "maint",
     label: "MAINTENANCE",
-    count: "text-emerald-800",
-    dot: "bg-emerald-600",
+    count: "text-accent-lab-strong",
+    dot: "bg-accent-lab",
   },
 ];
 
@@ -95,9 +95,9 @@ export function PipelineBoard({ projects, onOpen, onMoveStage }: PipelineBoardPr
                   <span
                     className={`font-headline-sm text-xs font-bold tracking-wider uppercase ${
                       stage.key === "active"
-                        ? "text-blue-700"
+                        ? "text-accent-work-strong"
                         : stage.key === "maint"
-                          ? "text-emerald-800"
+                          ? "text-accent-lab-strong"
                           : "text-primary"
                     }`}
                   >

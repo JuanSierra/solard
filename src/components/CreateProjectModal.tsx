@@ -54,7 +54,7 @@ export function CreateProjectModal({ scope, onClose, onCreate }: CreateProjectMo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-slate-900/30 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-overlay/30 backdrop-blur-sm animate-fade-in"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -84,7 +84,7 @@ export function CreateProjectModal({ scope, onClose, onCreate }: CreateProjectMo
             Project Title
           </label>
           <input
-            className="px-space-sm py-2 rounded bg-surface-container-low text-primary font-body-md text-sm focus:outline-none focus:ring-1 focus:ring-slate-900 border border-surface-container-highest"
+            className="px-space-sm py-2 rounded bg-surface-container-low text-primary font-body-md text-sm focus:outline-none focus:ring-1 focus:ring-primary border border-surface-container-highest"
             placeholder="e.g. Prism Kernel Synapse"
             type="text"
             value={title}
@@ -99,7 +99,7 @@ export function CreateProjectModal({ scope, onClose, onCreate }: CreateProjectMo
               Code Identifier
             </label>
             <input
-              className="px-space-sm py-2 rounded bg-surface-container-low text-primary font-label-specs text-xs focus:outline-none focus:ring-1 focus:ring-slate-900 border border-surface-container-highest"
+              className="px-space-sm py-2 rounded bg-surface-container-low text-primary font-label-specs text-xs focus:outline-none focus:ring-1 focus:ring-primary border border-surface-container-highest"
               placeholder="e.g. PRSM-9"
               type="text"
               value={code}
@@ -170,7 +170,7 @@ export function CreateProjectModal({ scope, onClose, onCreate }: CreateProjectMo
             Cancel
           </button>
           <button
-            className="px-space-md py-1.5 rounded bg-primary text-surface-container-lowest font-label-ui text-xs hover:bg-slate-800 font-semibold shadow-xs"
+            className="px-space-md py-1.5 rounded bg-primary text-on-primary font-label-ui text-xs hover:bg-primary-hover font-semibold shadow-xs"
             type="submit"
           >
             Initialize Project

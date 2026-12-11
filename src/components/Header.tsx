@@ -1,4 +1,5 @@
 import type { Filter } from "../types";
+import { THEMES, useTheme } from "../theme";
 import { Icon } from "./Icon";
 
 interface HeaderProps {
@@ -53,8 +54,9 @@ export function Header({ filter, total, onFilterChange, onNewProject }: HeaderPr
             <span className="text-outline">TOTAL:</span>
             <span className="text-primary font-semibold font-mono">{total} LOADED</span>
           </div>
+          <ThemeToggle />
           <button
-            className="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-primary text-surface-container-lowest hover:bg-slate-800 font-label-ui text-xs transition-all shadow-sm font-semibold"
+            className="flex items-center gap-1.5 px-space-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label-ui text-xs transition-all shadow-sm font-semibold"
             onClick={onNewProject}
             type="button"
           >
@@ -67,5 +69,24 @@ export function Header({ filter, total, onFilterChange, onNewProject }: HeaderPr
         </div>
       </div>
     </header>
+  );
+}
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  const index = THEMES.findIndex((item) => item.id === theme);
+  const currentTheme = THEMES[index] ?? THEMES[0];
+  const nextTheme = THEMES[(index + 1) % THEMES.length] ?? THEMES[0];
+
+  return (
+    <button
+      className="w-8 h-8 rounded flex items-center justify-center bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-primary transition-colors border border-surface-container-highest shadow-xs"
+      onClick={toggleTheme}
+      type="button"
+      title={`Theme: ${currentTheme.label} — switch to ${nextTheme.label}`}
+      aria-label={`Switch to ${nextTheme.label} theme`}
+    >
+      <Icon name={theme === "clarity" ? "light_mode" : "dark_mode"} className="text-[17px]" />
+    </button>
   );
 }

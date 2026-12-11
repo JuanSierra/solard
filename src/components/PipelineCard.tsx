@@ -11,7 +11,7 @@ interface PipelineCardProps {
 
 const priorityDot: Record<WorkProject["priority"], string> = {
   high: "bg-error",
-  medium: "bg-blue-600",
+  medium: "bg-accent-work",
   low: "bg-outline",
 };
 
@@ -32,7 +32,7 @@ export function PipelineCard({ project, onOpen, onDragStart, onDragEnd }: Pipeli
 
   return (
     <div
-      className="pipeline-card w-full aspect-square max-h-60 bg-surface-container-lowest rounded-lg p-space-sm flex flex-col gap-2 cursor-grab active:cursor-grabbing border shadow-xs transition-all duration-150 select-none group border-surface-container-highest hover:border-slate-400 hover:bg-slate-50/50"
+      className="pipeline-card w-full aspect-square max-h-60 bg-surface-container-lowest rounded-lg p-space-sm flex flex-col gap-2 cursor-grab active:cursor-grabbing border shadow-xs transition-all duration-150 select-none group border-surface-container-highest hover:border-dot-idle hover:bg-surface-container-low/50"
       draggable
       onDragStart={(event) => {
         event.dataTransfer.effectAllowed = "move";
@@ -57,7 +57,7 @@ export function PipelineCard({ project, onOpen, onDragStart, onDragEnd }: Pipeli
         <span className="font-label-specs text-[10px] text-outline font-mono uppercase block mb-0.5">
           {project.tag}
         </span>
-        <h4 className="font-headline-sm text-sm font-bold text-primary line-clamp-2 leading-snug group-hover:text-blue-700 transition-colors">
+        <h4 className="font-headline-sm text-sm font-bold text-primary line-clamp-2 leading-snug group-hover:text-accent-work-strong transition-colors">
           {project.title}
         </h4>
       </div>
@@ -74,18 +74,18 @@ export function PipelineCard({ project, onOpen, onDragStart, onDragEnd }: Pipeli
 
       <div className="mt-auto flex flex-col gap-1">
         <div className="h-1 w-full rounded-full bg-surface-container-highest overflow-hidden flex">
-          <div className="bg-emerald-600" style={{ width: `${share(done)}%` }} />
-          <div className="bg-blue-600" style={{ width: `${share(doing)}%` }} />
+          <div className="bg-accent-lab" style={{ width: `${share(done)}%` }} />
+          <div className="bg-accent-work" style={{ width: `${share(doing)}%` }} />
         </div>
         <div className="flex items-center justify-between font-mono text-[9px] text-on-surface-variant">
           <span className="flex items-center gap-1.5">
-            <span className="text-emerald-700">{done} done</span>
+            <span className="text-accent-lab-strong">{done} done</span>
             <span className="text-outline/60">·</span>
-            <span className="text-blue-700">{doing} doing</span>
+            <span className="text-accent-work-strong">{doing} doing</span>
             <span className="text-outline/60">·</span>
             <span className="text-outline">{todo} todo</span>
           </span>
-          <span className="font-bold text-blue-700">{project.progress}%</span>
+          <span className="font-bold text-accent-work-strong">{project.progress}%</span>
         </div>
       </div>
 

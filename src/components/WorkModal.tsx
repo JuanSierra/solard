@@ -18,15 +18,15 @@ const lanes: {
   dot: string;
   title: string;
 }[] = [
-  { status: "todo", label: "To Do", dot: "bg-slate-400", title: "text-on-surface" },
-  { status: "doing", label: "Doing", dot: "bg-blue-600 animate-pulse", title: "text-blue-700" },
-  { status: "done", label: "Done", dot: "bg-emerald-600", title: "text-emerald-800" },
+  { status: "todo", label: "To Do", dot: "bg-dot-idle", title: "text-on-surface" },
+  { status: "doing", label: "Doing", dot: "bg-accent-work animate-pulse", title: "text-accent-work-strong" },
+  { status: "done", label: "Done", dot: "bg-accent-lab", title: "text-accent-lab-strong" },
 ];
 
 function statusDot(status: TaskStatus) {
-  if (status === "done") return "bg-emerald-600";
-  if (status === "doing") return "bg-blue-600";
-  return "bg-slate-400";
+  if (status === "done") return "bg-accent-lab";
+  if (status === "doing") return "bg-accent-work";
+  return "bg-dot-idle";
 }
 
 export function WorkModal({
@@ -59,7 +59,7 @@ export function WorkModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-slate-900/30 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-space-md bg-overlay/30 backdrop-blur-sm animate-fade-in"
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -67,12 +67,12 @@ export function WorkModal({
       <div className="w-full max-w-4xl bg-surface-container-lowest rounded-xl shadow-xl border border-surface-container-highest overflow-hidden flex flex-col max-h-[92vh] animate-modal-in">
         <div className="p-space-lg bg-surface-container-low flex items-center justify-between border-b border-surface-container-highest">
           <div className="flex items-center gap-space-md">
-            <div className="w-11 h-11 rounded-lg bg-surface-container-lowest border border-surface-container-highest flex items-center justify-center font-label-specs text-xs text-blue-700 font-bold shadow-xs">
+            <div className="w-11 h-11 rounded-lg bg-surface-container-lowest border border-surface-container-highest flex items-center justify-center font-label-specs text-xs text-accent-work-strong font-bold shadow-xs">
               {project.code.split("-")[0] || "PRJ"}
             </div>
             <div>
               <div className="flex items-center gap-space-xs">
-                <span className="font-label-specs text-xs text-blue-700 font-semibold">
+                <span className="font-label-specs text-xs text-accent-work-strong font-semibold">
                   {project.code}
                 </span>
                 <span className="w-1 h-1 rounded-full bg-outline" />
@@ -118,7 +118,7 @@ export function WorkModal({
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-outline">COMPLETION:</span>
-              <span className="text-blue-700 font-bold font-mono">{project.progress}%</span>
+              <span className="text-accent-work-strong font-bold font-mono">{project.progress}%</span>
             </div>
             <div className="flex items-center gap-1.5">
               <span className="text-outline">CONTRIBUTORS:</span>
@@ -202,7 +202,7 @@ export function WorkModal({
             <span className="font-mono">KANBAN EXECUTION PIPELINE</span>
           </div>
           <button
-            className="px-space-md py-1.5 rounded bg-primary text-surface-container-lowest hover:bg-slate-800 font-label-ui text-xs font-semibold transition-colors shadow-xs"
+            className="px-space-md py-1.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label-ui text-xs font-semibold transition-colors shadow-xs"
             onClick={onClose}
             type="button"
           >
@@ -226,7 +226,7 @@ function TaskTile({ task, onCycle, onDragStart, onDragEnd }: TaskTileProps) {
 
   return (
     <div
-      className={`work-task-tile p-space-sm bg-surface-container-lowest hover:bg-slate-50 rounded-lg flex flex-col justify-between cursor-grab active:cursor-grabbing transition-all duration-150 select-none shadow-xs border border-surface-container-highest ${
+      className={`work-task-tile p-space-sm bg-surface-container-lowest hover:bg-surface-container-low rounded-lg flex flex-col justify-between cursor-grab active:cursor-grabbing transition-all duration-150 select-none shadow-xs border border-surface-container-highest ${
         dragging ? "opacity-40" : ""
       }`}
       draggable
